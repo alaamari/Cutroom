@@ -1,0 +1,39 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {"api/workspace.mjs": {"maxDuration": 300}},
+  "rewrites": [
+    {"source": "/api/upload", "destination": "/api/workspace?path=upload"},
+    {"source": "/api/upload/:path+", "destination": "/api/workspace?path=upload/:path*"},
+    {"source": "/api/review/:path*", "destination": "/api/workspace?path=review/:path*"},
+    {"source": "/api/cleanup", "destination": "/api/workspace?path=cron"},
+    {"source": "/drime-upload/uploads/:directory([a-zA-Z0-9_-]+)/:file([a-zA-Z0-9_-]+)", "has": [
+      {"type": "header", "key": "x-cutroom-part", "value": "^1$"},
+      {"type": "header", "key": "content-length", "value": "^(?:[1-9][0-9]{0,5}|[1-7][0-9]{6}|8[0-2][0-9]{5}|83[0-7][0-9]{4}|838[0-7][0-9]{3}|8388[0-5][0-9]{2}|838860[0-8])$"},
+      {"type": "query", "key": "partNumber", "value": "^(?:[1-9]|[1-9][0-9]|1[0-9]{2}|2[0-3][0-9])$"},
+      {"type": "query", "key": "X-Amz-Signature", "value": "^[a-f0-9]{64}$"}
+    ], "missing": [{"type": "header", "key": "transfer-encoding"}], "destination": "https://drimestorage.18b804eaa6bc9759e2278f8d5367f42f.r2.cloudflarestorage.com/uploads/:directory/:file"},
+    {"source": "/r/:id", "destination": "/review.html"}
+  ],
+  "crons": [{"path": "/api/cleanup", "schedule": "13 3 * * *"}],
+  "headers": [{
+    "source": "/(.*)",
+    "headers": [
+      {"key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://*.private.blob.vercel-storage.com; media-src 'self' https://*.private.blob.vercel-storage.com; connect-src 'self' https://vercel.com https://*.vercel-storage.com; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"},
+      {"key": "Referrer-Policy", "value": "no-referrer"},
+      {"key": "X-Content-Type-Options", "value": "nosniff"},
+      {"key": "Cross-Origin-Opener-Policy", "value": "same-origin"},
+      {"key": "X-Frame-Options", "value": "DENY"},
+      {"key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains; preload"},
+      {"key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=()"},
+      {"key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive"}
+    ]
+  }, {
+    "source": "/drime-upload/:path*",
+    "headers": [
+      {"key": "Content-Security-Policy", "value": "default-src 'none'; frame-ancestors 'none'; sandbox"},
+      {"key": "Cache-Control", "value": "private, no-store"},
+      {"key": "Content-Disposition", "value": "attachment"}
+    ]
+  }]
+}

@@ -1,15 +1,7 @@
 # Cutroom
 
-A local video-review workspace for sharing cuts, gathering timestamped notes, and exporting review reports.
+**Status: Live hosted app.** Open [cutroom.amarialaa.com](https://cutroom.amarialaa.com/) to upload and review video cuts, leave timestamped notes, and share feedback.
 
-## Run locally
+This repository contains the source for the hosted Vercel edition, not the older local prototype. The production app is already hosted; you do not need to run a local server to use it.
 
-Requires a recent Node.js release with `node:sqlite` (Node.js 22.13+; a current LTS is recommended).
-
-```sh
-node server.mjs
-```
-
-Open the localhost address printed in Terminal. Local storage is created when the app starts and is ignored by Git. Do not publish the data directory or use a public server for client footage without configuring access and HTTPS.
-
-This source snapshot includes the standalone local app. It excludes the hosted production setup, review databases, uploads, and demo media.
+The repository does not include production environment values, client uploads, or review databases. A separate deployment requires your own storage and email configuration.

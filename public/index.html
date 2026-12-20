@@ -3,74 +3,137 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cutroom · Editor dashboard</title>
+  <title>Cutroom · Upload for review</title>
+  <meta name="description" content="Send files for review. Share one link and collect clear feedback on the exact moment in your video.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cutroom">
+  <meta property="og:title" content="Cutroom · Send a cut for review">
+  <meta property="og:description" content="Share files and collect timecoded comments, drawings, and clear feedback in one place.">
+  <meta property="og:url" content="https://cutroom.amarialaa.com/">
+  <meta property="og:image" content="https://cutroom.amarialaa.com/share-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/mark.svg">
   <link rel="stylesheet" href="/styles.css">
-  <script type="module" src="/owner.js"></script>
+  <link rel="stylesheet" href="/upload.css">
+  <script type="module" src="/upload.js"></script>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <a class="brand" href="/"><svg><use href="/mark.svg#brand"/></svg>Cutroom</a>
-      <span class="top-separator"></span><span class="top-section">Editor dashboard</span>
-      <span class="server-state"><i></i> Local storage</span>
+      <a class="brand" href="/"><svg aria-hidden="true"><use href="/mark.svg#brand"/></svg>Cutroom</a>
     </div>
   </header>
-  <main class="dashboard">
+  <main class="dashboard upload-page">
     <section class="intro">
-      <h1>Transfers</h1>
-      <p>Send originals and collect frame-by-frame feedback in one review link.</p>
+      <h1>Send a cut for review</h1>
+      <p>Upload once. Share one link. Get feedback at the exact moment.</p>
     </section>
-    <form id="transfer-form">
-      <div class="transfer-grid">
-        <section class="panel">
-          <div class="panel-heading"><div class="tile"><svg class="icon"><use href="/mark.svg#upload"/></svg></div><div><h2>New transfer</h2><p>Add the media and files you want to deliver.</p></div></div>
-          <div id="drop" class="drop-area">
-            <div class="drop-art" aria-hidden="true"><div class="drop-orbit"></div><div class="drop-orbit inner"></div><div class="drop-icon"><svg class="icon"><use href="/mark.svg#upload"/></svg></div></div>
-            <h3>Drop files here</h3>
-            <p>Video, audio, images and any other files.</p>
-            <button id="browse" type="button" class="button secondary"><svg class="icon"><use href="/mark.svg#plus"/></svg> Browse files</button>
-            <input id="file-input" type="file" multiple hidden>
-          </div>
-          <div id="selected" class="selected" hidden></div>
-          <div id="upload-progress" class="upload-progress" hidden>
-            <div class="progress-label"><span id="progress-label">Preparing upload</span><span id="progress-percent">0%</span></div>
-            <progress id="progress-bar" max="100" value="0"></progress>
-          </div>
-        </section>
-        <section class="panel details">
-          <div class="panel-heading"><div class="tile"><svg class="icon"><use href="/mark.svg#settings"/></svg></div><div><h2>Review settings</h2><p>Set up the link your client will open.</p></div></div>
-          <label>Transfer name<input id="title" maxlength="120" required placeholder="e.g. Campaign film · Cut 03"></label>
-          <label>Client message <span class="optional">Optional</span><textarea id="message" maxlength="2000" rows="2" placeholder="Add context or a delivery note"></textarea></label>
-          <div class="field-grid">
-            <label>Frame rate<select id="rate">
-              <option value="23.976">23.976 fps</option><option value="24">24 fps</option><option value="25" selected>25 fps</option><option value="29.97">29.97 fps</option>
-              <option value="30">30 fps</option><option value="50">50 fps</option><option value="59.94">59.94 fps</option><option value="60">60 fps</option>
-            </select></label>
-            <label>Start timecode<input id="start" value="00:00:00:00" maxlength="11" inputmode="text" spellcheck="false"></label>
-          </div>
-          <label>Link expires<select id="lifetime"><option value="1">After 1 day</option><option value="7" selected>After 7 days</option><option value="30">After 30 days</option><option value="0">Never</option></select></label>
-          <button id="publish" type="submit" class="button primary full"><svg class="icon"><use href="/mark.svg#link"/></svg><span>Create review link</span><svg class="icon end-icon"><use href="/mark.svg#arrow"/></svg></button>
-        </section>
+    <section id="access-gate" class="panel access-gate">
+      <h2>Cutroom is available by invitation</h2>
+      <p>Approved members can verify their email and upload. You can request access below. Review links shared with you still work without joining.</p>
+      <div id="approved-entry" hidden>
+        <p>Already approved? Verify your email to start uploading.</p>
+        <div class="verification-row"><input id="gate-email" type="email" autocomplete="email" placeholder="Your approved email" aria-label="Approved email" maxlength="254"><button id="gate-verify" class="button primary" type="button">Continue</button></div>
+        <p id="gate-status" role="status"></p>
       </div>
-      <p id="form-error" class="notice error" role="alert" hidden></p>
-      <section id="share" class="share-result panel" aria-live="polite" hidden>
-        <div class="panel-heading"><div class="tile success"><svg class="icon"><use href="/mark.svg#check"/></svg></div><div><h2>Review link ready</h2><p id="share-scope"></p></div></div>
-        <div class="share-controls"><input id="share-link" readonly aria-label="Review link"><button id="copy-link" type="button" class="button primary">Copy link</button><a id="open-link" class="button secondary" target="_blank" rel="noopener">Open review <svg class="icon"><use href="/mark.svg#external"/></svg></a></div>
-        <div id="passphrase-controls" class="passphrase-controls" hidden>
-          <label>Review passphrase<input id="share-passphrase" readonly autocomplete="off"></label>
-          <button id="copy-passphrase" type="button" class="button secondary">Copy passphrase</button>
-        </div>
-      </section>
-    </form>
-    <section class="history">
-      <div class="section-heading"><h2>Recent transfers</h2><span id="transfer-count"></span></div>
-      <div id="transfer-list" class="panel transfer-list"><p class="empty">Loading transfers…</p></div>
+      <form id="access-request" class="access-request">
+        <label for="apply-email">Email address</label><input id="apply-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+        <label for="apply-name">Full name</label><input id="apply-name" name="name" autocomplete="name" maxlength="100" required>
+        <label for="apply-work">What do you do for work?</label><input id="apply-work" name="work" maxlength="120" required>
+        <label for="apply-reason">Why do you need Cutroom?</label><textarea id="apply-reason" name="reason" minlength="10" maxlength="500" required></textarea>
+        <p>Your answers will be emailed to the Cutroom operator to review your request. Approval is manual; we'll use your email to contact you.</p>
+        <button class="button secondary" type="submit">Request access</button>
+        <p id="apply-status" role="status"></p>
+      </form>
     </section>
+    <form class="panel upload-card" id="upload" hidden>
+      <div class="upload-media">
+      <span class="upload-step">1 · Choose files</span>
+      <div class="drop-area" id="drop">
+        <div class="drop-icon"><svg class="icon" aria-hidden="true"><use href="/mark.svg#upload"/></svg></div>
+        <h2>Drop files here</h2>
+        <p id="upload-limits">Up to 10 files · 1 GB total, including a single 1 GB file</p>
+        <button id="browse" type="button" class="button secondary">Choose files</button>
+        <input id="file" type="file" multiple hidden>
+      </div>
+      <div id="selected-file" class="selection" aria-live="polite" hidden></div>
+      <aside class="format-tip" aria-label="Recommended video format">
+        <strong>For smooth video reviews</strong>
+        <p>Upload an MP4 with H.264 video and AAC audio, at 1080p or lower. When exporting, choose “fast start” and keyframes every 1–2 seconds. Other formats can be downloaded, but may not play smoothly in a browser.</p>
+      </aside>
+      </div>
+      <div class="upload-fields">
+      <span class="upload-step">2 · Set up your review</span>
+      <div class="upload-basic">
+      <div class="upload-field">
+      <label for="title">Review title</label>
+      <input id="title" maxlength="120" required>
+      </div>
+      <div class="upload-field">
+      <label for="expiry">Link expires after</label>
+      <select id="expiry">
+        <option value="1">1 day</option>
+        <option value="3">3 days</option>
+        <option value="7" selected>7 days</option>
+      </select>
+      </div>
+      </div>
+      <label class="review-protection"><input id="protect-review" type="checkbox" checked> Require a review password</label>
+      <div class="upload-field">
+      <label for="client-email">Client email (optional)</label>
+      <input id="client-email" type="email" maxlength="254" aria-describedby="client-email-help">
+      <small id="client-email-help" class="client-email-help">Cutroom emails them the link and password and uses their email as the name on feedback.</small>
+      </div>
+      <button id="change-email" class="button secondary" type="button" hidden>Verify email to upload</button>
+      <fieldset id="email-verification" hidden>
+        <legend>Verify your email to upload</legend>
+        <button id="close-verification" class="verification-close" type="button" aria-label="Close email verification">×</button>
+        <label for="upload-email">Email address</label>
+        <div class="verification-row">
+          <input id="upload-email" type="email" autocomplete="email" maxlength="254">
+          <button id="send-code" class="button secondary" type="button">Send code</button>
+        </div>
+        <div id="code-entry" hidden>
+          <label for="upload-code">Six-digit code</label>
+          <div class="verification-row">
+            <input id="upload-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6">
+            <button id="verify-code" class="button secondary" type="button">Verify</button>
+          </div>
+        </div>
+        <p id="email-status" role="status"></p>
+      </fieldset>
+      <label class="policy-consent"><input id="accept-policies" type="checkbox" required><span>I have the right to share these files and agree to the <a href="/terms.html" target="_blank" rel="noopener noreferrer">Terms</a> and <a href="/upload-rules.html" target="_blank" rel="noopener noreferrer">Upload Rules</a>. See the <a href="/privacy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</span></label>
+      <button id="submit" class="button primary full" type="submit">Upload and create link <svg class="icon end-icon" aria-hidden="true"><use href="/mark.svg#arrow"/></svg></button>
+      <div class="upload-feedback">
+      <div id="progress" class="upload-progress" hidden>
+        <label for="upload-bar" id="progress-label">Preparing upload</label>
+        <progress id="upload-bar" max="100" value="0"></progress>
+      </div>
+      <p id="error" class="error-text" role="alert" hidden></p>
+      </div>
+      </div>
+    </form>
+    <section id="result" class="panel share-result" aria-live="polite" hidden>
+      <div class="panel-heading"><div class="tile success"><svg class="icon" aria-hidden="true"><use href="/mark.svg#check"/></svg></div><div><h2>Review link ready</h2><p id="link-expiry"></p></div></div>
+      <div class="share-controls">
+        <input id="link" aria-label="Review link" readonly>
+        <button id="copy" class="button primary" type="button">Copy link</button>
+        <a id="open" class="button secondary" target="_blank" rel="noopener noreferrer">Open review</a>
+      </div>
+      <div id="password-result" class="password-result" hidden>
+        <span>10-digit review password · click to copy</span>
+        <button id="review-password" class="password-copy" type="button" aria-label="Copy 10-digit review password"></button>
+        <span id="password-copy-status" role="status" aria-live="polite"></span>
+      </div>
+      <button id="send-another" class="button secondary" type="button">Send another review</button>
+    </section>
+    <details id="recent" class="history" hidden>
+      <summary>Recent uploads</summary>
+      <div class="panel transfer-list" id="uploads"></div>
+    </details>
   </main>
-  <footer class="dashboard-footer"><span>Cutroom</span><span id="network-label"><svg class="icon"><use href="/mark.svg#lock"/></svg> Localhost links</span></footer>
-  <dialog id="confirm-dialog">
-    <form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-message"></p><div class="dialog-actions"><button class="button secondary" value="cancel">Cancel</button><button id="confirm-action" class="button danger" value="confirm">Confirm</button></div></form>
-  </dialog>
+  <footer class="policy-footer"><nav class="policy-nav" aria-label="Cutroom pages"><a href="/index.html" class="current" aria-current="page">Upload</a><a href="/terms.html">Terms</a><a href="/upload-rules.html">Upload Rules</a><a href="/guide-client.html">Client Guide</a><a href="/guide-freelancer.html">Freelancer Guide</a><a href="/privacy.html">Privacy</a><a href="mailto:cutroom.amarialaa@gmail.com">Contact</a></nav></footer>
 </body>
 </html>

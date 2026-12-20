@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-review-password="digits">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,6 +9,7 @@
   <meta property="og:site_name" content="Cutroom">
   <meta property="og:title" content="Cutroom · A review shared with you">
   <meta property="og:description" content="Open the review link to view files and leave timecoded feedback. You may need the password from your invitation.">
+  <meta property="og:image" content="https://cutroom.amarialaa.com/share-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
@@ -100,7 +101,7 @@
     <div class="tile"><svg class="icon"><use href="/mark.svg#film"/></svg></div>
     <h1>Opening review</h1><p>Loading the transfer…</p>
     <form id="unlock-form" class="unlock-form" hidden>
-      <label>Review passphrase<input id="unlock-passphrase" type="password" autocomplete="current-password" maxlength="128" required></label>
+      <label>10-digit review password<input id="unlock-passphrase" type="password" autocomplete="current-password" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required></label>
       <p id="unlock-error" class="error-text" role="alert" hidden></p>
       <button id="unlock-button" class="button primary" type="submit">Unlock review</button>
     </form>
