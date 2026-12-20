@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cutroom · Editor dashboard</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/owner.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/"><svg><use href="/mark.svg#brand"/></svg>Cutroom</a>
+      <span class="top-separator"></span><span class="top-section">Editor dashboard</span>
+      <span class="server-state"><i></i> Local storage</span>
+    </div>
+  </header>
+  <main class="dashboard">
+    <section class="intro">
+      <h1>Transfers</h1>
+      <p>Send originals and collect frame-by-frame feedback in one review link.</p>
+    </section>
+    <form id="transfer-form">
+      <div class="transfer-grid">
+        <section class="panel">
+          <div class="panel-heading"><div class="tile"><svg class="icon"><use href="/mark.svg#upload"/></svg></div><div><h2>New transfer</h2><p>Add the media and files you want to deliver.</p></div></div>
+          <div id="drop" class="drop-area">
+            <div class="drop-art" aria-hidden="true"><div class="drop-orbit"></div><div class="drop-orbit inner"></div><div class="drop-icon"><svg class="icon"><use href="/mark.svg#upload"/></svg></div></div>
+            <h3>Drop files here</h3>
+            <p>Video, audio, images and any other files.</p>
+            <button id="browse" type="button" class="button secondary"><svg class="icon"><use href="/mark.svg#plus"/></svg> Browse files</button>
+            <input id="file-input" type="file" multiple hidden>
+          </div>
+          <div id="selected" class="selected" hidden></div>
+          <div id="upload-progress" class="upload-progress" hidden>
+            <div class="progress-label"><span id="progress-label">Preparing upload</span><span id="progress-percent">0%</span></div>
+            <progress id="progress-bar" max="100" value="0"></progress>
+          </div>
+        </section>
+        <section class="panel details">
+          <div class="panel-heading"><div class="tile"><svg class="icon"><use href="/mark.svg#settings"/></svg></div><div><h2>Review settings</h2><p>Set up the link your client will open.</p></div></div>
+          <label>Transfer name<input id="title" maxlength="120" required placeholder="e.g. Campaign film · Cut 03"></label>
+          <label>Client message <span class="optional">Optional</span><textarea id="message" maxlength="2000" rows="2" placeholder="Add context or a delivery note"></textarea></label>
+          <div class="field-grid">
+            <label>Frame rate<select id="rate">
+              <option value="23.976">23.976 fps</option><option value="24">24 fps</option><option value="25" selected>25 fps</option><option value="29.97">29.97 fps</option>
+              <option value="30">30 fps</option><option value="50">50 fps</option><option value="59.94">59.94 fps</option><option value="60">60 fps</option>
+            </select></label>
+            <label>Start timecode<input id="start" value="00:00:00:00" maxlength="11" inputmode="text" spellcheck="false"></label>
+          </div>
+          <label>Link expires<select id="lifetime"><option value="1">After 1 day</option><option value="7" selected>After 7 days</option><option value="30">After 30 days</option><option value="0">Never</option></select></label>
+          <button id="publish" type="submit" class="button primary full"><svg class="icon"><use href="/mark.svg#link"/></svg><span>Create review link</span><svg class="icon end-icon"><use href="/mark.svg#arrow"/></svg></button>
+        </section>
+      </div>
+      <p id="form-error" class="notice error" role="alert" hidden></p>
+      <section id="share" class="share-result panel" aria-live="polite" hidden>
+        <div class="panel-heading"><div class="tile success"><svg class="icon"><use href="/mark.svg#check"/></svg></div><div><h2>Review link ready</h2><p id="share-scope"></p></div></div>
+        <div class="share-controls"><input id="share-link" readonly aria-label="Review link"><button id="copy-link" type="button" class="button primary">Copy link</button><a id="open-link" class="button secondary" target="_blank" rel="noopener">Open review <svg class="icon"><use href="/mark.svg#external"/></svg></a></div>
+        <div id="passphrase-controls" class="passphrase-controls" hidden>
+          <label>Review passphrase<input id="share-passphrase" readonly autocomplete="off"></label>
+          <button id="copy-passphrase" type="button" class="button secondary">Copy passphrase</button>
+        </div>
+      </section>
+    </form>
+    <section class="history">
+      <div class="section-heading"><h2>Recent transfers</h2><span id="transfer-count"></span></div>
+      <div id="transfer-list" class="panel transfer-list"><p class="empty">Loading transfers…</p></div>
+    </section>
+  </main>
+  <footer class="dashboard-footer"><span>Cutroom</span><span id="network-label"><svg class="icon"><use href="/mark.svg#lock"/></svg> Localhost links</span></footer>
+  <dialog id="confirm-dialog">
+    <form method="dialog"><h2 id="confirm-title"></h2><p id="confirm-message"></p><div class="dialog-actions"><button class="button secondary" value="cancel">Cancel</button><button id="confirm-action" class="button danger" value="confirm">Confirm</button></div></form>
+  </dialog>
+</body>
+</html>

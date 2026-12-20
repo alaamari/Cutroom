@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cutroom · Client review</title>
+  <meta name="description" content="A private Cutroom review link. Open it to view files and leave feedback at the exact moment.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cutroom">
+  <meta property="og:title" content="Cutroom · A review shared with you">
+  <meta property="og:description" content="Open the review link to view files and leave timecoded feedback. You may need the password from your invitation.">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/review.js"></script>
+</head>
+<body class="review-page">
+  <header class="topbar">
+    <div class="topbar-inner review-top">
+      <span class="brand"><svg><use href="/mark.svg#brand"/></svg>Cutroom</span>
+      <span class="top-separator"></span><span class="top-section" id="project-title">Client review</span>
+      <span class="server-state" id="review-expiry" hidden><svg class="icon"><use href="/mark.svg#clock"/></svg><span></span></span>
+    </div>
+  </header>
+  <main id="review" hidden>
+    <div class="review-heading">
+      <div><h1 id="review-title"></h1><p id="client-message" hidden></p></div>
+      <div class="review-actions"><button id="review-report" class="button secondary" type="button" hidden><svg class="icon"><use href="/mark.svg#download"/></svg> Download PDF report</button><a id="download-all" class="button secondary" hidden><svg class="icon"><use href="/mark.svg#download"/></svg> Download all</a><a id="download" class="button secondary"><svg class="icon"><use href="/mark.svg#download"/></svg> Download original</a></div>
+      <p id="report-status" class="server-state" role="status" hidden></p>
+    </div>
+    <div class="review-grid">
+      <section class="review-main" aria-label="Media review">
+        <div id="viewer" class="viewer">
+          <div id="stage" class="stage">
+            <div id="media-wrap" class="media-wrap" hidden>
+              <video id="video" playsinline preload="metadata" hidden></video>
+              <img id="image" alt="" hidden>
+              <canvas id="drawing" aria-label="Frame annotation"></canvas>
+            </div>
+            <div id="media-placeholder" class="media-placeholder">
+              <div class="tile"><svg class="icon"><use href="/mark.svg#film"/></svg></div>
+              <strong>Loading preview…</strong><p></p>
+            </div>
+            <div id="drawing-tools" class="drawing-tools" hidden>
+              <div class="swatches" aria-label="Drawing color">
+                <button class="swatch amber" type="button" aria-label="Amber" data-color="#fbbf74" aria-pressed="true"></button>
+                <button class="swatch pink" type="button" aria-label="Pink" data-color="#ff6383" aria-pressed="false"></button>
+                <button class="swatch blue" type="button" aria-label="Blue" data-color="#54d7ef" aria-pressed="false"></button>
+                <button class="swatch white" type="button" aria-label="White" data-color="#ffffff" aria-pressed="false"></button>
+              </div>
+              <button id="undo" class="icon-button" title="Undo last stroke" aria-label="Undo last stroke"><svg class="icon"><use href="/mark.svg#undo"/></svg></button>
+              <button id="clear-drawing" class="icon-button" title="Clear drawing" aria-label="Clear drawing"><svg class="icon"><use href="/mark.svg#trash"/></svg></button>
+              <button id="finish-drawing" class="button secondary compact">Done</button>
+            </div>
+          </div>
+          <div class="player-controls">
+            <div id="timeline" class="timeline" hidden>
+              <div id="timeline-markers" class="timeline-markers"></div>
+              <input id="scrubber" type="range" min="0" max="0" value="0" step="1" aria-label="Seek to frame">
+            </div>
+            <div class="transport">
+              <div id="transport-controls" class="transport-controls" hidden>
+                <button id="prev" class="icon-button" title="Previous frame (←)" aria-label="Previous frame"><svg class="icon"><use href="/mark.svg#previous"/></svg></button>
+                <button id="play" class="icon-button play" title="Play or pause (Space or Enter)" aria-label="Play"><svg class="icon"><use href="/mark.svg#play"/></svg></button>
+                <button id="next" class="icon-button" title="Next frame (→)" aria-label="Next frame"><svg class="icon"><use href="/mark.svg#next"/></svg></button>
+                <output id="timecode">00:00:00:00</output>
+              </div>
+              <div class="transport-end">
+                <span id="rate-label" hidden></span>
+                <button id="draw" class="button secondary compact" type="button" aria-pressed="false" hidden><svg class="icon"><use href="/mark.svg#pencil"/></svg> Draw</button>
+                <button id="fullscreen" class="icon-button" title="Fullscreen" aria-label="Fullscreen" hidden><svg class="icon"><use href="/mark.svg#expand"/></svg></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <section class="asset-panel panel" aria-labelledby="file-heading">
+          <div class="section-heading"><h2 id="file-heading">Files</h2><span id="asset-count"></span></div>
+          <div id="asset-list"></div>
+        </section>
+      </section>
+      <aside class="feedback panel" aria-labelledby="feedback-title">
+        <div class="feedback-header"><svg class="icon"><use href="/mark.svg#comment"/></svg><h2 id="feedback-title">Feedback</h2><span id="note-count"></span></div>
+        <div id="notes" class="notes" aria-live="polite"></div>
+        <form id="comment-form" class="comment-form">
+          <div class="comment-meta"><span id="comment-time" class="timestamp" hidden>00:00:00:00</span><span id="drawing-attached" hidden><svg class="icon"><use href="/mark.svg#pencil"/></svg> Drawing attached</span></div>
+          <label class="visually-hidden" for="author">Your name</label>
+          <input id="author" autocomplete="name" maxlength="70" placeholder="Your name" required>
+          <label class="visually-hidden" for="comment">Feedback</label>
+          <textarea id="comment" maxlength="3000" rows="3" placeholder="Leave feedback on this frame…"></textarea>
+          <small class="feedback-hint">Enter to post · Shift+Enter for a new line</small>
+          <p id="comment-error" class="error-text" role="alert" hidden></p>
+          <button id="post" class="button primary" type="submit">Post feedback <svg class="icon"><use href="/mark.svg#arrow"/></svg></button>
+        </form>
+      </aside>
+    </div>
+  </main>
+  <main id="review-status" class="review-status panel" role="status">
+    <div class="tile"><svg class="icon"><use href="/mark.svg#film"/></svg></div>
+    <h1>Opening review</h1><p>Loading the transfer…</p>
+    <form id="unlock-form" class="unlock-form" hidden>
+      <label>Review passphrase<input id="unlock-passphrase" type="password" autocomplete="current-password" maxlength="128" required></label>
+      <p id="unlock-error" class="error-text" role="alert" hidden></p>
+      <button id="unlock-button" class="button primary" type="submit">Unlock review</button>
+    </form>
+  </main>
+  <footer class="policy-footer"><nav class="policy-nav" aria-label="Cutroom pages"><a href="/index.html">Upload</a><a href="/terms.html">Terms</a><a href="/upload-rules.html">Upload Rules</a><a href="/guide-client.html">Client Guide</a><a href="/guide-freelancer.html">Freelancer Guide</a><a href="/privacy.html">Privacy</a><a href="mailto:cutroom.amarialaa@gmail.com">Contact</a></nav></footer>
+</body>
+</html>
